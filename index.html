@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>优品商城 - ShopDemo</title>
+<style>
+/* ========== Reset & Variables ========== */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --c1:#6366f1;--c1h:#4f46e5;--c1l:#a5b4fc;--c1bg:#eef2ff;
+  --ok:#10b981;--okh:#059669;--warn:#f59e0b;--warnh:#d97706;--err:#ef4444;--errh:#dc2626;
+  --g0:#fff;--g1:#f9fafb;--g2:#f3f4f6;--g3:#e5e7eb;--g4:#d1d5db;--g5:#9ca3af;
+  --g6:#6b7280;--g7:#374151;--g8:#1f2937;--g9:#111827;
+  --r:10px;--sh:0 1px 3px rgba(0,0,0,.08);--sh2:0 4px 16px rgba(0,0,0,.1);--sh3:0 12px 40px rgba(0,0,0,.12);
+  --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+  --maxw:1280px;--hdr:64px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--g1);color:var(--g8);line-height:1.6;font-size:14px;-webkit-font-smoothing:antialiased}
+a{color:var(--c1);text-decoration:none}
+img{max-width:100%;display:block}
+button{cursor:pointer;border:none;font-family:inherit;font-size:14px;border-radius:var(--r);padding:8px 20px;font-weight:500;transition:all .15s ease}
+input,select,textarea{font-family:inherit;border:1.5px solid var(--g3);border-radius:var(--r);padding:10px 14px;font-size:14px;outline:none;transition:all .15s;width:100%;background:var(--g0);color:var(--g8)}
+input:focus,select:focus,textarea:focus{border-color:var(--c1);box-shadow:0 0 0 3px var(--c1bg)}
+input::placeholder{color:var(--g5)}
+textarea{resize:vertical}
+
+/* ========== Buttons ========== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.b1{background:var(--c1);color:#fff}.b1:hover{background:var(--c1h);transform:translateY(-1px);box-shadow:0 4px 12px rgba(99,102,241,.35)}
+.b2{background:var(--g0);color:var(--g7);border:1.5px solid var(--g3)}.b2:hover{border-color:var(--c1);color:var(--c1)}
+.b3{background:var(--err);color:#fff}.b3:hover{background:var(--errh)}
+.b4{background:var(--ok);color:#fff}.b4:hover{background:var(--okh)}
+.b5{background:var(--warn);color:#fff}.b5:hover{background:var(--warnh)}
+.b-sm{padding:5px 12px;font-size:12px;border-radius:6px}
+.b-lg{padding:12px 28px;font-size:16px;border-radius:12px}
+.b-block{width:100%;display:flex}
+.b-ghost{background:transparent;color:var(--g6);padding:6px 10px}.b-ghost:hover{color:var(--c1);background:var(--c1bg)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none !important}
+
+/* ========== Layout ========== */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:24px 20px}
+.card{background:var(--g0);border-radius:var(--r);box-shadow:var(--sh);padding:24px;margin-bottom:16px}
+.card-flat{border:1.5px solid var(--g3);box-shadow:none}
+.row{display:flex;gap:16px;flex-wrap:wrap}
+.row-between{justify-content:space-between}.row-center{align-items:center}
+.col{display:flex;flex-direction:column;gap:12px}
+.grid{display:grid;gap:16px}
+.g2c{grid-template-columns:repeat(2,1fr)}.g3c{grid-template-columns:repeat(3,1fr)}.g4c{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g3c,.g4c{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.g2c,.g3c,.g4c{grid-template-columns:1fr}.wrap{padding:16px 12px}}
+
+/* ========== Typography ========== */
+.t1{font-size:26px;font-weight:700;letter-spacing:-.5px}
+.t2{font-size:20px;font-weight:600}
+.t3{font-size:16px;font-weight:600}
+.t4{font-size:14px;font-weight:500}
+.ts{font-size:12px}.tm{font-size:13px}
+.tc{text-align:center}.tr{text-align:right}
+.tg{color:var(--g5)}.tg2{color:var(--g6)}
+.td{color:var(--err)}.tok{color:var(--ok)}.tw{color:var(--warn)}
+.nowrap{white-space:nowrap}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price{color:var(--err);font-weight:700}.price::before{content:'¥';font-size:.8em;margin-right:1px}
+
+/* ========== Header ========== */
+.hdr{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--g3);height:var(--hdr)}
+.hdr-in{max-width:var(--maxw);margin:0 auto;padding:0 20px;display:flex;align-items:center;height:100%;gap:16px}
+.logo{font-size:20px;font-weight:800;color:var(--c1);display:flex;align-items:center;gap:8px;cursor:pointer;flex-shrink:0;letter-spacing:-.5px}
+.logo i{font-size:26px;font-style:normal}
+.hdr-search{flex:1;max-width:460px;position:relative}
+.hdr-search input{padding-left:40px;border-radius:24px;background:var(--g2);border:1.5px solid transparent;height:40px}
+.hdr-search input:focus{background:var(--g0);border-color:var(--c1)}
+.hdr-search .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--g5);font-size:16px}
+.hdr-nav{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.hdr-nav a,.hdr-nav button{padding:8px 14px;border-radius:8px;color:var(--g6);font-size:13px;font-weight:500;background:none;border:none;transition:all .15s;position:relative;display:flex;align-items:center;gap:4px}
+.hdr-nav a:hover,.hdr-nav button:hover{color:var(--c1);background:var(--c1bg)}
+.hdr-nav a.on{color:var(--c1);background:var(--c1bg)}
+.hdr-nav .dot{position:absolute;top:4px;right:6px;width:8px;height:8px;background:var(--err);border-radius:50%;border:2px solid var(--g0)}
+.badge-num{background:var(--err);color:#fff;font-size:10px;padding:0 5px;border-radius:10px;min-width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;position:absolute;top:2px;right:2px}
+.ham{display:none;background:none;padding:8px;font-size:22px;color:var(--g7)}
+@media(max-width:768px){
+  .hdr-search{max-width:none;order:3;flex-basis:100%}
+  .hdr-in{flex-wrap:wrap;height:auto;padding:10px 12px;gap:8px}
+  .hdr-nav{gap:0;overflow-x:auto}
+  .ham{display:block}
+  .hdr-nav.closed{display:none}
+}
+
+/* ========== Toast ========== */
+.toast-c{position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{padding:12px 24px;border-radius:var(--r);font-size:14px;font-weight:500;color:#fff;animation:toastIn .3s ease;box-shadow:var(--sh3);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.toast-ok{background:#059669}.toast-err{background:#dc2626}.toast-info{background:var(--g8)}
+@keyframes toastIn{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ========== Modal ========== */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn .2s}
+.modal{background:var(--g0);border-radius:16px;padding:28px;width:100%;max-width:500px;max-height:85vh;overflow-y:auto;box-shadow:var(--sh3);animation:modalIn .25s ease}
+.modal h3{font-size:18px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.modal h3 .close{margin-left:auto;background:none;padding:4px;color:var(--g5);font-size:20px;border-radius:6px}.modal h3 .close:hover{background:var(--g2);color:var(--g8)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes modalIn{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+
+/* ========== Form ========== */
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--g7)}
+.fg .hint{font-size:12px;color:var(--g5);margin-top:4px}
+.fr{display:flex;gap:12px}.fr .fg{flex:1;min-width:0}
+
+/* ========== Banner ========== */
+.banner{background:linear-gradient(135deg,#6366f1 0%,#8b5cf6 50%,#a855f7 100%);border-radius:16px;padding:48px 40px;color:#fff;position:relative;overflow:hidden;margin-bottom:28px}
+.banner::after{content:'';position:absolute;right:-40px;top:-40px;width:280px;height:280px;background:rgba(255,255,255,.08);border-radius:50%}
+.banner::before{content:'';position:absolute;right:80px;bottom:-60px;width:200px;height:200px;background:rgba(255,255,255,.06);border-radius:50%}
+.banner h1{font-size:32px;font-weight:800;margin-bottom:8px;letter-spacing:-.5px;position:relative;z-index:1}
+.banner p{font-size:16px;opacity:.9;margin-bottom:24px;position:relative;z-index:1}
+.banner .tags{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.banner .tag{background:rgba(255,255,255,.2);padding:6px 16px;border-radius:20px;font-size:13px;backdrop-filter:blur(4px)}
+@media(max-width:540px){.banner{padding:28px 20px}.banner h1{font-size:24px}.banner p{font-size:14px}}
+
+/* ========== Category Bar ========== */
+.cat-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.cat-bar button{padding:8px 20px;border-radius:24px;font-size:13px;background:var(--g0);color:var(--g6);border:1.5px solid var(--g3);font-weight:500;transition:all .2s}
+.cat-bar button.on{background:var(--c1);color:#fff;border-color:var(--c1);box-shadow:0 2px 8px rgba(99,102,241,.3)}
+.cat-bar button:hover:not(.on){border-color:var(--c1);color:var(--c1)}
+
+/* ========== Product Card ========== */
+.p-card{background:var(--g0);border-radius:12px;overflow:hidden;transition:all .25s ease;cursor:pointer;border:1.5px solid var(--g3)}
+.p-card:hover{transform:translateY(-4px);box-shadow:var(--sh2);border-color:var(--c1l)}
+.p-card .pic{height:220px;display:flex;align-items:center;justify-content:center;font-size:72px;position:relative;overflow:hidden}
+.p-card .pic .sold-out{position:absolute;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:700}
+.p-card .body{padding:14px 16px}
+.p-card .name{font-size:14px;font-weight:500;line-height:1.5;min-height:42px}
+.p-card .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px}
+.p-card .price{font-size:20px}
+.p-card .sales{font-size:11px;color:var(--g5)}
+.p-card .brand-tag{display:inline-block;font-size:10px;padding:2px 8px;background:var(--c1bg);color:var(--c1);border-radius:4px;margin-bottom:6px;font-weight:600}
+@media(max-width:540px){.p-card .pic{height:160px;font-size:56px}}
+
+/* ========== Product Detail ========== */
+.pd-wrap{display:flex;gap:36px;flex-wrap:wrap}
+.pd-pic{width:420px;height:420px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:160px;flex-shrink:0;overflow:hidden}
+.pd-info{flex:1;min-width:300px}
+.pd-title{font-size:22px;font-weight:700;line-height:1.4;margin-bottom:8px}
+.pd-price-box{background:linear-gradient(135deg,#fef2f2,#fff1f2);padding:20px;border-radius:12px;margin:16px 0}
+.pd-price-box .price{font-size:32px}
+.sku-list{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.sku-btn{padding:8px 16px;border-radius:8px;font-size:13px;background:var(--g0);border:1.5px solid var(--g3);color:var(--g7);font-weight:500;transition:all .15s}
+.sku-btn:hover{border-color:var(--c1);color:var(--c1)}
+.sku-btn.on{border-color:var(--c1);color:var(--c1);background:var(--c1bg)}
+.qty-ctrl{display:inline-flex;align-items:center;border:1.5px solid var(--g3);border-radius:8px;overflow:hidden}
+.qty-ctrl button{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--g2);border-radius:0;padding:0;font-size:18px;color:var(--g7)}
+.qty-ctrl button:hover{background:var(--g3)}
+.qty-ctrl span{width:50px;text-align:center;font-size:15px;font-weight:600}
+@media(max-width:768px){.pd-pic{width:100%;height:300px;font-size:120px}.pd-info{min-width:0}}
+
+/* ========== Cart ========== */
+.cart-item{display:flex;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--g2)}
+.cart-item:last-child{border-bottom:none}
+.cart-item .pic{width:88px;height:88px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:40px;flex-shrink:0;border:1px solid var(--g3)}
+.cart-item .info{flex:1;min-width:0}
+@media(max-width:600px){.cart-item{flex-wrap:wrap}.cart-item .pic{width:68px;height:68px;font-size:32px}}
+.cart-footer{position:sticky;bottom:0;background:var(--g0);border-top:1px solid var(--g3);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;border-radius:0 0 var(--r) var(--r);flex-wrap:wrap;gap:12px}
+
+/* ========== Order ========== */
+.o-card{border:1.5px solid var(--g3);border-radius:12px;overflow:hidden;margin-bottom:16px;transition:border-color .15s}
+.o-card:hover{border-color:var(--c1l)}
+.o-card .o-hdr{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--g1);border-bottom:1px solid var(--g3);flex-wrap:wrap;gap:8px}
+.o-card .o-body{padding:16px 20px}
+.o-card .o-foot{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-top:1px solid var(--g2);flex-wrap:wrap;gap:8px}
+.o-item{display:flex;align-items:center;gap:14px;padding:10px 0}
+.o-item .pic{width:64px;height:64px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;border:1px solid var(--g3)}
+
+/* ========== Status Badge ========== */
+.sb{display:inline-flex;align-items:center;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:600;gap:4px}
+.sb-0{background:#fef3c7;color:#92400e}.sb-1{background:#dbeafe;color:#1e40af}
+.sb-2{background:#fce7f3;color:#9d174d}.sb-3{background:#d1fae5;color:#065f46}
+.sb-4{background:var(--g2);color:var(--g5)}.sb-5{background:#fee2e2;color:#991b1b}
+.sb-6{background:#e0e7ff;color:#3730a3}
+
+/* ========== Tabs ========== */
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--g2);margin-bottom:24px;overflow-x:auto}
+.tabs button{padding:12px 20px;background:none;color:var(--g5);border-bottom:2px solid transparent;margin-bottom:-2px;font-size:14px;font-weight:500;border-radius:0;white-space:nowrap;transition:all .15s}
+.tabs button.on{color:var(--c1);border-bottom-color:var(--c1)}
+.tabs button:hover:not(.on){color:var(--g7)}
+
+/* ========== Dashboard ========== */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat-card{padding:24px;border-radius:14px;color:#fff;position:relative;overflow:hidden}
+.stat-card::after{content:'';position:absolute;right:-20px;top:-20px;width:100px;height:100px;background:rgba(255,255,255,.1);border-radius:50%}
+.stat-card .num{font-size:30px;font-weight:800;margin-bottom:4px;position:relative;z-index:1}
+.stat-card .label{font-size:13px;opacity:.85;position:relative;z-index:1}
+.sc-1{background:linear-gradient(135deg,#6366f1,#8b5cf6)}.sc-2{background:linear-gradient(135deg,#ec4899,#f43f5e)}
+.sc-3{background:linear-gradient(135deg,#06b6d4,#3b82f6)}.sc-4{background:linear-gradient(135deg,#10b981,#34d399)}
+@media(max-width:768px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.stat-grid{grid-template-columns:1fr}}
+
+/* ========== Table ========== */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th,.tbl td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--g2)}
+.tbl th{background:var(--g1);font-weight:600;color:var(--g6);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tbl tr:hover td{background:var(--g1)}
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--g3)}
+
+/* ========== Empty & Checkbox ========== */
+.empty{text-align:center;padding:60px 20px;color:var(--g5)}.empty .icon{font-size:64px;margin-bottom:16px}.empty p{font-size:15px;margin-bottom:12px}
+.chk{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;user-select:none}
+.chk input[type=checkbox]{width:18px;height:18px;accent-color:var(--c1);cursor:pointer;flex-shrink:0}
+
+/* ========== Pagination ========== */
+.pg{display:flex;justify-content:center;gap:6px;margin-top:24px}
+.pg button{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--g0);border:1.5px solid var(--g3);color:var(--g6);font-size:13px;font-weight:500;transition:all .15s}
+.pg button.on{background:var(--c1);color:#fff;border-color:var(--c1)}
+.pg button:hover:not(.on):not(:disabled){border-color:var(--c1);color:var(--c1)}
+
+/* ========== Color strips for product images ========== */
+.bg-tech{background:linear-gradient(135deg,#1e1b4b,#312e81)}
+.bg-warm{background:linear-gradient(135deg,#fef3c7,#fde68a)}
+.bg-cool{background:linear-gradient(135deg,#ecfdf5,#a7f3d0)}
+.bg-pink{background:linear-gradient(135deg,#fce7f3,#fbcfe8)}
+.bg-sky{background:linear-gradient(135deg,#e0f2fe,#bae6fd)}
+.bg-stone{background:linear-gradient(135deg,#f5f5f4,#e7e5e4)}
+.bg-orange{background:linear-gradient(135deg,#fff7ed,#fed7aa)}
+.bg-grape{background:linear-gradient(135deg,#f5f3ff,#ddd6fe)}
+
+/* ========== Misc ========== */
+.sep{width:100%;height:1px;background:var(--g2);margin:16px 0}
+.gap-8{gap:8px}.gap-4{gap:4px}
+.mt-8{margin-top:8px}.mt-16{margin-top:16px}.mt-24{margin-top:24px}.mb-8{margin-bottom:8px}.mb-16{margin-bottom:16px}.mb-24{margin-bottom:24px}
+.px-20{padding-left:20px;padding-right:20px}
+
+/* ========== Footer ========== */
+.footer{background:var(--g8);color:var(--g4);padding:40px 20px;margin-top:48px;text-align:center;font-size:13px;line-height:2}
+.footer a{color:var(--g4)}.footer a:hover{color:#fff}
+.footer .ft-links{display:flex;justify-content:center;gap:24px;margin-bottom:12px;flex-wrap:wrap}
+
+/* ========== Scrollbar ========== */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-thumb{background:var(--g4);border-radius:3px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ========== Address card ========== */
+.addr-card{padding:14px 16px;border:2px solid var(--g3);border-radius:12px;cursor:pointer;transition:all .15s}
+.addr-card:hover{border-color:var(--c1l)}
+.addr-card.on{border-color:var(--c1);background:var(--c1bg)}
+.addr-card .def{display:inline-block;background:var(--c1);color:#fff;font-size:10px;padding:1px 8px;border-radius:4px;font-weight:600;margin-left:6px}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- ===== Toast ===== -->
+  <div class="toast-c"><div v-for="t in toasts" :key="t.id" :class="['toast','toast-'+t.type]">{{t.icon}} {{t.msg}}</div></div>
+
+  <!-- ===== Header ===== -->
+  <header class="hdr">
+    <div class="hdr-in">
+      <div class="logo" @click="go('home')"><i>🛍️</i> 优品商城</div>
+      <button class="ham" @click="navOpen=!navOpen">☰</button>
+      <div class="hdr-search">
+        <span class="ico">🔍</span>
+        <input v-model="kw" placeholder="搜索商品、品牌..." @keyup.enter="doSearch" @focus="page!=='home'&&go('home')">
+      </div>
+      <nav class="hdr-nav" :class="{closed:!navOpen}">
+        <a :class="{on:pg==='home'}" @click.prevent="go('home')">🏠 首页</a>
+        <a v-if="me" :class="{on:pg==='cart'}" @click.prevent="go('cart')" style="position:relative">
+          🛒 购物车<span v-if="cartNum>0" class="badge-num">{{cartNum>99?'99+':cartNum}}</span>
+        </a>
+        <a v-if="me" :class="{on:pg==='orders'}" @click.prevent="go('orders')">📋 订单</a>
+        <a v-if="me&&me.role===1" :class="{on:pg.startsWith('admin')}" @click.prevent="go('admin')">⚙️ 管理</a>
+        <template v-if="!me">
+          <button class="btn b1 b-sm" @click="openModal('login')">登录</button>
+          <button class="btn b2 b-sm" @click="openModal('reg')">注册</button>
+        </template>
+        <template v-else>
+          <a :class="{on:pg==='profile'}" @click.prevent="go('profile')">👤 {{me.nickname||me.username}}</a>
+          <button class="b-ghost ts" @click="logout">退出</button>
+        </template>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ///////////// PAGES ///////////// -->
+  <main>
+  <!-- ===== HOME ===== -->
+  <div v-if="pg==='home'" class="wrap">
+    <div class="banner">
+      <h1>发现好物，品质生活</h1>
+      <p>数千款精选商品，优质品牌直供</p>
+      <div class="tags">
+        <span class="tag">🚀 正品保障</span>
+        <span class="tag">📦 极速发货</span>
+        <span class="tag">💰 优惠不停</span>
+        <span class="tag">🔄 无忧退换</span>
+      </div>
+    </div>
+
+    <div class="cat-bar">
+      <button :class="{on:fCat===null}" @click="fCat=null">🏷️ 全部</button>
+      <button v-for="c in cats" :key="c.id" :class="{on:fCat===c.id}" @click="fCat=c.id">{{c.icon}} {{c.name}}</button>
+    </div>
+
+    <div class="row row-between row-center mb-16">
+      <span class="tg2 tm">找到 <b style="color:var(--g8)">{{fpList.length}}</b> 件商品</span>
+      <select v-model="fSort" style="width:140px;padding:8px 12px;border-radius:8px;font-size:13px">
+        <option value="default">综合排序</option>
+        <option value="priceAsc">价格 低→高</option>
+        <option value="priceDesc">价格 高→低</option>
+        <option value="sales">销量优先</option>
+        <option value="newest">最新上架</option>
+      </select>
+    </div>
+
+    <div class="grid g4c" v-if="pgList.length">
+      <div class="p-card" v-for="p in pgList" :key="p.id" @click="goDetail(p.id)">
+        <div class="pic" :class="p.bg||'bg-stone'">
+          <span>{{p.emoji}}</span>
+          <div v-if="!p.status" class="sold-out">已下架</div>
+        </div>
+        <div class="body">
+          <div class="brand-tag" v-if="p.brand">{{p.brand}}</div>
+          <div class="name clamp2">{{p.name}}</div>
+          <div class="foot">
+            <span class="price" style="font-size:20px">{{fmt(p.price)}}</span>
+            <span class="ts tg">{{p.sales>999?(p.sales/1000).toFixed(1)+'k':p.sales}}人付款</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div v-else class="empty"><div class="icon">🔍</div><p>暂无匹配商品</p></div>
+
+    <div v-if="totalPg>1" class="pg">
+      <button :disabled="curPg<=1" @click="curPg--">‹</button>
+      <template v-for="p in pgBtns" :key="p">
+        <button v-if="p==='...'" disabled>…</button>
+        <button v-else :class="{on:curPg===p}" @click="curPg=p">{{p}}</button>
+      </template>
+      <button :disabled="curPg>=totalPg" @click="curPg++">›</button>
+    </div>
+  </div>
+
+  <!-- ===== PRODUCT DETAIL ===== -->
+  <div v-if="pg==='detail'" class="wrap">
+    <button class="btn b2 b-sm mb-16" @click="go('home')">← 返回</button>
+    <div class="card" v-if="dp">
+      <div class="pd-wrap">
+        <div class="pd-pic" :class="dp.bg||'bg-stone'">{{dp.emoji}}</div>
+        <div class="pd-info">
+          <div class="brand-tag" v-if="dp.brand" style="font-size:12px;padding:3px 10px;margin-bottom:8px">{{dp.brand}}</div>
+          <h2 class="pd-title">{{dp.name}}</h2>
+          <div class="tg2 ts mb-8">{{catName(dp.categoryId)}} · 已售 {{dp.sales}} 件</div>
+
+          <div class="pd-price-box">
+            <span class="price" style="font-size:32px">{{fmt(curSku?curSku.price:dp.price)}}</span>
+            <span class="tg ts" style="margin-left:12px" v-if="curSku">库存 {{curSku.stock}}</span>
+          </div>
+
+          <div v-if="dSkus.length" class="mb-16">
+            <div class="t4 mb-8">规格</div>
+            <div class="sku-list">
+              <button v-for="s in dSkus" :key="s.id" class="sku-btn" :class="{on:curSku&&curSku.id===s.id}" @click="curSku=s">
+                {{s.skuName}}
+              </button>
+            </div>
+          </div>
+
+          <div class="row row-center mb-24 gap-8">
+            <span class="t4">数量</span>
+            <div class="qty-ctrl">
+              <button @click="bQty=Math.max(1,bQty-1)">−</button>
+              <span>{{bQty}}</span>
+              <button @click="bQty++">+</button>
+            </div>
+          </div>
+
+          <div class="row gap-8">
+            <button class="btn b5 b-lg" style="flex:1" @click="addCart()">🛒 加入购物车</button>
+            <button class="btn b1 b-lg" style="flex:1" @click="addCart();go('cart')">⚡ 立即购买</button>
+          </div>
+        </div>
+      </div>
+      <div class="sep"></div>
+      <div class="t3 mb-8">商品详情</div>
+      <p class="tg2" style="white-space:pre-wrap;line-height:1.8">{{dp.description}}</p>
+    </div>
+  </div>
+
+  <!-- ===== CART ===== -->
+  <div v-if="pg==='cart'" class="wrap">
+    <h2 class="t1 mb-24">🛒 购物车</h2>
+    <div v-if="!cart.length" class="empty"><div class="icon">🛒</div><p>购物车空空如也</p><button class="btn b1 mt-8" @click="go('home')">去逛逛</button></div>
+    <template v-else>
+      <div class="card" style="padding-bottom:0">
+        <div class="row row-between row-center mb-8">
+          <label class="chk"><input type="checkbox" :checked="allCk" @change="ckAll(!allCk)">全选</label>
+          <button class="btn b-ghost ts td" @click="rmCk" :disabled="!ckCnt">删除选中</button>
+        </div>
+        <div class="cart-item" v-for="(it,i) in cart" :key="it.skuId">
+          <label class="chk"><input type="checkbox" v-model="it.ck"></label>
+          <div class="pic" :class="prodBg(it.pid)">{{prodEmoji(it.pid)}}</div>
+          <div class="info">
+            <div class="t4 clamp2">{{it.name}}</div>
+            <div class="ts tg mt-8">{{it.attrs}}</div>
+            <div class="price mt-8">{{fmt(it.price)}}</div>
+          </div>
+          <div class="qty-ctrl">
+            <button @click="cQty(i,-1)">−</button>
+            <span>{{it.qty}}</span>
+            <button @click="cQty(i,1)">+</button>
+          </div>
+          <div style="min-width:80px" class="tr">
+            <div class="price">{{fmt(it.price*it.qty)}}</div>
+          </div>
+          <button class="b-ghost tg" @click="rmCart(i)">✕</button>
+        </div>
+      </div>
+      <div class="card cart-footer">
+        <div>已选 <b class="td">{{ckCnt}}</b> 件，合计：<span class="price" style="font-size:24px">{{fmt(cartSum)}}</span></div>
+        <button class="btn b1 b-lg" :disabled="!ckCnt" @click="goChk">去结算</button>
+      </div>
+    </template>
+  </div>
+
+  <!-- ===== CHECKOUT ===== -->
+  <div v-if="pg==='checkout'" class="wrap">
+    <h2 class="t1 mb-24">📝 确认订单</h2>
+    <div class="card">
+      <div class="t3 mb-16">📍 收货地址</div>
+      <div v-if="!myAddrs.length" class="tg tc mb-16">暂无地址，请先添加</div>
+      <div class="grid g2c mb-16" style="gap:10px">
+        <div v-for="a in myAddrs" :key="a.id" class="addr-card" :class="{on:selAddr===a.id}" @click="selAddr=a.id">
+          <div class="t4">{{a.name}} <span class="tg2">{{a.phone}}</span><span v-if="a.def" class="def">默认</span></div>
+          <div class="ts tg mt-8">{{a.prov}} {{a.city}} {{a.dist}} {{a.detail}}</div>
+        </div>
+      </div>
+      <button class="btn b2 b-sm" @click="openModal('addr')">+ 添加新地址</button>
+    </div>
+    <div class="card">
+      <div class="t3 mb-16">📦 商品清单</div>
+      <div class="o-item" v-for="it in ckItems" :key="it.skuId">
+        <div class="pic" :class="prodBg(it.pid)">{{prodEmoji(it.pid)}}</div>
+        <div style="flex:1;min-width:0"><div class="t4 clamp2">{{it.name}}</div><div class="ts tg">{{it.attrs}}</div></div>
+        <div class="tg nowrap">×{{it.qty}}</div>
+        <div class="price nowrap">{{fmt(it.price*it.qty)}}</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="fg"><label>备注</label><input v-model="oRemark" placeholder="选填，如配送要求等"></div>
+      <div class="sep"></div>
+      <div class="tr">
+        <div class="tg2">商品总额：<span class="price">{{fmt(cartSum)}}</span></div>
+        <div class="tg2 mt-8">运费：<span class="tok" style="font-weight:600">免运费</span></div>
+        <div class="mt-16 t2">实付款：<span class="price" style="font-size:28px">{{fmt(cartSum)}}</span></div>
+      </div>
+      <button class="btn b1 b-lg b-block mt-24" :disabled="!selAddr" @click="submitOrder">提交订单</button>
+    </div>
+  </div>
+
+  <!-- ===== ORDERS ===== -->
+  <div v-if="pg==='orders'" class="wrap">
+    <h2 class="t1 mb-24">📋 我的订单</h2>
+    <div class="tabs">
+      <button :class="{on:oTab===null}" @click="oTab=null">全部</button>
+      <button v-for="(t,i) in oLabels" :key="i" :class="{on:oTab===i}" @click="oTab=i">{{t}}</button>
+    </div>
+    <div v-if="!myOrds.length" class="empty"><div class="icon">📋</div><p>暂无订单</p><button class="btn b1 mt-8" @click="go('home')">去逛逛</button></div>
+    <div v-for="o in myOrds" :key="o.no" class="o-card">
+      <div class="o-hdr">
+        <span class="ts tg">订单号：{{o.no}}<span class="tg" style="margin-left:16px">{{o.time}}</span></span>
+        <span :class="'sb sb-'+o.st">{{oLabels[o.st]}}</span>
+      </div>
+      <div class="o-body">
+        <div class="o-item" v-for="it in o.items" :key="it.skuId">
+          <div class="pic" :class="prodBg(it.pid)">{{prodEmoji(it.pid)}}</div>
+          <div style="flex:1;min-width:0"><div class="t4 clamp2">{{it.name}}</div><div class="ts tg">{{it.attrs}}</div></div>
+          <div class="tg nowrap">×{{it.qty}}</div>
+          <div class="price nowrap">{{fmt(it.price*it.qty)}}</div>
+        </div>
+      </div>
+      <div class="o-foot">
+        <div class="t4">共 {{o.items.reduce((a,b)=>a+b.qty,0)}} 件，实付：<span class="price" style="font-size:18px">{{fmt(o.pay)}}</span></div>
+        <div class="row gap-4">
+          <button v-if="o.st===0" class="btn b1 b-sm" @click="payOrd(o.no)">💳 立即支付</button>
+          <button v-if="o.st===0" class="btn b2 b-sm" @click="cancelOrd(o.no)">取消订单</button>
+          <button v-if="o.st===2" class="btn b4 b-sm" @click="recvOrd(o.no)">✅ 确认收货</button>
+          <button v-if="o.st===3" class="btn b2 b-sm" @click="goDetail(o.items[0].pid)">再次购买</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PROFILE ===== -->
+  <div v-if="pg==='profile'" class="wrap">
+    <h2 class="t1 mb-24">👤 个人中心</h2>
+    <div class="grid g2c">
+      <div class="card">
+        <div class="t3 mb-16">基本信息</div>
+        <div class="fg"><label>用户名</label><input :value="me.username" disabled style="background:var(--g2)"></div>
+        <div class="fg"><label>昵称</label><input v-model="pf.nick"></div>
+        <div class="fr"><div class="fg"><label>手机</label><input v-model="pf.phone"></div><div class="fg"><label>邮箱</label><input v-model="pf.email"></div></div>
+        <button class="btn b1" @click="saveProf">保存修改</button>
+      </div>
+      <div class="card">
+        <div class="t3 mb-16">修改密码</div>
+        <div class="fg"><label>当前密码</label><input type="password" v-model="pw.old"></div>
+        <div class="fg"><label>新密码</label><input type="password" v-model="pw.n1"></div>
+        <div class="fg"><label>确认新密码</label><input type="password" v-model="pw.n2"></div>
+        <button class="btn b1" @click="chgPwd">修改密码</button>
+      </div>
+    </div>
+    <div class="card mt-16">
+      <div class="row row-between row-center mb-16"><div class="t3">📍 收货地址</div><button class="btn b1 b-sm" @click="editAddr=null;openModal('addr')">+ 新增地址</button></div>
+      <div v-if="!myAddrs.length" class="tg tc" style="padding:32px">暂无地址</div>
+      <div v-for="a in myAddrs" :key="a.id" class="row row-between row-center" style="padding:14px 0;border-bottom:1px solid var(--g2)">
+        <div>
+          <span class="t4">{{a.name}}</span> <span class="tg2 ts">{{a.phone}}</span>
+          <span v-if="a.def" class="def" style="margin-left:4px">默认</span>
+          <div class="ts tg mt-8">{{a.prov}} {{a.city}} {{a.dist}} {{a.detail}}</div>
+        </div>
+        <div class="row gap-4">
+          <button class="btn b2 b-sm" @click="editAddrFn(a)">编辑</button>
+          <button class="btn b2 b-sm" v-if="!a.def" @click="setDef(a.id)">设默认</button>
+          <button class="btn b-ghost b-sm tg" @click="delAddr(a.id)">删除</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN ===== -->
+  <div v-if="pg.startsWith('admin')" class="wrap">
+    <h2 class="t1 mb-24">⚙️ 后台管理</h2>
+    <div class="tabs">
+      <button :class="{on:pg==='admin'}" @click="go('admin')">📊 数据统计</button>
+      <button :class="{on:pg==='admin-prod'}" @click="go('admin-prod')">📦 商品管理</button>
+      <button :class="{on:pg==='admin-ord'}" @click="go('admin-ord')">📋 订单管理</button>
+      <button :class="{on:pg==='admin-user'}" @click="go('admin-user')">👥 用户管理</button>
+      <button :class="{on:pg==='admin-cat'}" @click="go('admin-cat')">🏷️ 分类管理</button>
+    </div>
+
+    <!-- Dashboard -->
+    <template v-if="pg==='admin'">
+      <div class="stat-grid">
+        <div class="stat-card sc-1"><div class="num">{{st.users}}</div><div class="label">注册用户</div></div>
+        <div class="stat-card sc-2"><div class="num">{{st.prods}}</div><div class="label">在售商品</div></div>
+        <div class="stat-card sc-3"><div class="num">{{st.ords}}</div><div class="label">累计订单</div></div>
+        <div class="stat-card sc-4"><div class="num">¥{{st.sales>9999?((st.sales/10000).toFixed(1)+'万'):st.sales.toFixed(0)}}</div><div class="label">销售总额</div></div>
+      </div>
+      <div class="grid g4c">
+        <div class="card tc"><div class="t2 tw">{{st.todayOrd}}</div><div class="ts tg mt-8">今日订单</div></div>
+        <div class="card tc"><div class="t2 tok">¥{{st.todaySale.toFixed(0)}}</div><div class="ts tg mt-8">今日营收</div></div>
+        <div class="card tc"><div class="t2" style="color:var(--c1)">{{st.waitShip}}</div><div class="ts tg mt-8">待发货</div></div>
+        <div class="card tc"><div class="t2 td">{{st.waitRefund}}</div><div class="ts tg mt-8">待退款</div></div>
+      </div>
+    </template>
+
+    <!-- Admin Products -->
+    <template v-if="pg==='admin-prod'">
+      <div class="row row-between row-center mb-16"><div></div><button class="btn b1 b-sm" @click="openProdForm(null)">+ 新增商品</button></div>
+      <div class="card" style="padding:0"><div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>ID</th><th>名称</th><th>分类</th><th>价格</th><th>库存</th><th>销量</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody><tr v-for="p in allProds" :key="p.id">
+          <td>{{p.id}}</td><td><span class="t4">{{p.emoji}} {{p.name}}</span></td><td>{{catName(p.categoryId)}}</td>
+          <td class="price">{{fmt(p.price)}}</td><td>{{p.stock}}</td><td>{{p.sales}}</td>
+          <td><span :class="'sb sb-'+(p.status?3:4)">{{p.status?'上架':'下架'}}</span></td>
+          <td class="row gap-4" style="border:0;padding:8px">
+            <button class="btn b2 b-sm" @click="openProdForm(p)">编辑</button>
+            <button class="btn b-sm" :class="p.status?'b5':'b4'" @click="togProd(p)">{{p.status?'下架':'上架'}}</button>
+            <button class="btn b3 b-sm" @click="delProd(p.id)">删除</button>
+          </td>
+        </tr></tbody>
+      </table></div></div>
+    </template>
+
+    <!-- Admin Orders -->
+    <template v-if="pg==='admin-ord'">
+      <div class="cat-bar"><button :class="{on:aoTab===null}" @click="aoTab=null">全部</button><button v-for="(t,i) in oLabels" :key="i" :class="{on:aoTab===i}" @click="aoTab=i">{{t}}</button></div>
+      <div class="card" style="padding:0"><div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>订单号</th><th>用户</th><th>金额</th><th>状态</th><th>下单时间</th><th>操作</th></tr></thead>
+        <tbody><tr v-for="o in adOrdList" :key="o.no">
+          <td class="ts">{{o.no}}</td><td>{{uName(o.uid)}}</td><td class="price">{{fmt(o.pay)}}</td>
+          <td><span :class="'sb sb-'+o.st">{{oLabels[o.st]}}</span></td><td class="ts tg">{{o.time}}</td>
+          <td class="row gap-4" style="border:0;padding:8px">
+            <button v-if="o.st===1" class="btn b1 b-sm" @click="adShip(o.no)">发货</button>
+            <button v-if="o.st===1||o.st===5" class="btn b3 b-sm" @click="adRefund(o.no)">退款</button>
+          </td>
+        </tr></tbody>
+      </table></div></div>
+      <div v-if="!adOrdList.length" class="empty" style="padding:32px"><p>暂无订单</p></div>
+    </template>
+
+    <!-- Admin Users -->
+    <template v-if="pg==='admin-user'">
+      <div class="card" style="padding:0"><div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>ID</th><th>用户名</th><th>昵称</th><th>手机</th><th>角色</th><th>状态</th><th>注册时间</th><th>操作</th></tr></thead>
+        <tbody><tr v-for="u in allUsers" :key="u.id">
+          <td>{{u.id}}</td><td>{{u.username}}</td><td>{{u.nickname}}</td><td>{{u.phone||'-'}}</td>
+          <td><span :class="'sb '+(u.role===1?'sb-1':'sb-3')">{{u.role===1?'管理员':'用户'}}</span></td>
+          <td><span :class="'sb sb-'+(u.status?3:4)">{{u.status?'正常':'禁用'}}</span></td>
+          <td class="ts tg">{{u.createTime}}</td>
+          <td><button class="btn b-sm" :class="u.status?'b5':'b4'" @click="togUser(u)" :disabled="u.id===me.id">{{u.status?'禁用':'启用'}}</button></td>
+        </tr></tbody>
+      </table></div></div>
+    </template>
+
+    <!-- Admin Categories -->
+    <template v-if="pg==='admin-cat'">
+      <div class="row row-between row-center mb-16"><div></div><button class="btn b1 b-sm" @click="openCatForm(null)">+ 新增分类</button></div>
+      <div class="card" style="padding:0"><div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>ID</th><th>图标</th><th>名称</th><th>排序</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody><tr v-for="c in allCats" :key="c.id">
+          <td>{{c.id}}</td><td style="font-size:20px">{{c.icon}}</td><td class="t4">{{c.name}}</td><td>{{c.sort}}</td>
+          <td><span :class="'sb sb-'+(c.status?3:4)">{{c.status?'正常':'禁用'}}</span></td>
+          <td class="row gap-4" style="border:0;padding:8px">
+            <button class="btn b2 b-sm" @click="openCatForm(c)">编辑</button>
+            <button class="btn b3 b-sm" @click="delCat(c.id)">删除</button>
+          </td>
+        </tr></tbody>
+      </table></div></div>
+    </template>
+  </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="ft-links">
+      <a href="#" @click.prevent>关于我们</a><a href="#" @click.prevent>帮助中心</a>
+      <a href="#" @click.prevent>联系客服</a><a href="#" @click.prevent>商家入驻</a>
+    </div>
+    <div>© 2025 优品商城 ShopDemo · 纯前端演示项目</div>
+    <div class="ts" style="margin-top:4px;opacity:.6">数据存储于浏览器 localStorage · 控制台输入 localStorage.clear() 可重置</div>
+  </footer>
+
+  <!-- ============ MODALS ============ -->
+
+  <!-- Login -->
+  <div v-if="modal==='login'" class="mask" @click.self="modal=''">
+    <div class="modal">
+      <h3>🔐 登录<button class="close" @click="modal=''">&times;</button></h3>
+      <div class="fg"><label>用户名</label><input v-model="lf.u" @keyup.enter="doLogin" placeholder="请输入用户名"></div>
+      <div class="fg"><label>密码</label><input type="password" v-model="lf.p" @keyup.enter="doLogin" placeholder="请输入密码"></div>
+      <button class="btn b1 b-lg b-block" @click="doLogin">登 录</button>
+      <div class="tc tg ts mt-16">没有账号？<a @click.prevent="openModal('reg')" href="#">立即注册</a></div>
+      <div class="sep"></div>
+      <div class="tc ts tg">测试账号：<b>admin</b> / admin123 &nbsp;或&nbsp; <b>testuser</b> / 123456</div>
+    </div>
+  </div>
+
+  <!-- Register -->
+  <div v-if="modal==='reg'" class="mask" @click.self="modal=''">
+    <div class="modal">
+      <h3>📝 注册<button class="close" @click="modal=''">&times;</button></h3>
+      <div class="fg"><label>用户名</label><input v-model="rf.u" placeholder="3-20个字符"></div>
+      <div class="fg"><label>密码</label><input type="password" v-model="rf.p" placeholder="至少6位"></div>
+      <div class="fg"><label>确认密码</label><input type="password" v-model="rf.p2" placeholder="再次输入密码"></div>
+      <div class="fr"><div class="fg"><label>昵称</label><input v-model="rf.nick" placeholder="选填"></div><div class="fg"><label>手机</label><input v-model="rf.phone" placeholder="选填"></div></div>
+      <button class="btn b1 b-lg b-block" @click="doReg">注 册</button>
+      <div class="tc tg ts mt-16">已有账号？<a @click.prevent="openModal('login')" href="#">去登录</a></div>
+    </div>
+  </div>
+
+  <!-- Address Modal -->
+  <div v-if="modal==='addr'" class="mask" @click.self="modal=''">
+    <div class="modal">
+      <h3>📍 {{editAddr?'编辑':'新增'}}地址<button class="close" @click="modal=''">&times;</button></h3>
+      <div class="fr"><div class="fg"><label>收货人</label><input v-model="af.name" placeholder="姓名"></div><div class="fg"><label>手机号</label><input v-model="af.phone" placeholder="手机号"></div></div>
+      <div class="fr"><div class="fg"><label>省</label><input v-model="af.prov"></div><div class="fg"><label>市</label><input v-model="af.city"></div><div class="fg"><label>区</label><input v-model="af.dist"></div></div>
+      <div class="fg"><label>详细地址</label><input v-model="af.detail" placeholder="街道门牌号等"></div>
+      <label class="chk mb-16"><input type="checkbox" v-model="af.def">设为默认地址</label>
+      <button class="btn b1 b-block" @click="saveAddr">保存地址</button>
+    </div>
+  </div>
+
+  <!-- Product Form Modal -->
+  <div v-if="modal==='prod'" class="mask" @click.self="modal=''">
+    <div class="modal" style="max-width:580px">
+      <h3>📦 {{editProd?'编辑':'新增'}}商品<button class="close" @click="modal=''">&times;</button></h3>
+      <div class="fg"><label>商品名称</label><input v-model="prdf.name"></div>
+      <div class="fr">
+        <div class="fg"><label>分类</label><select v-model="prdf.catId"><option v-for="c in allCats" :key="c.id" :value="c.id">{{c.icon}} {{c.name}}</option></select></div>
+        <div class="fg"><label>品牌</label><input v-model="prdf.brand"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>价格 (¥)</label><input type="number" v-model.number="prdf.price" step="0.01" min="0"></div>
+        <div class="fg"><label>库存</label><input type="number" v-model.number="prdf.stock" min="0"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Emoji图标</label><input v-model="prdf.emoji" placeholder="📱💻🎧🧥"></div>
+        <div class="fg"><label>背景色</label><select v-model="prdf.bg">
+          <option value="bg-stone">灰色</option><option value="bg-tech">深蓝</option><option value="bg-warm">暖黄</option>
+          <option value="bg-cool">薄荷</option><option value="bg-pink">粉红</option><option value="bg-sky">天蓝</option>
+          <option value="bg-orange">橙色</option><option value="bg-grape">紫色</option>
+        </select></div>
+      </div>
+      <div class="fg"><label>商品描述</label><textarea v-model="prdf.desc" rows="3" placeholder="商品详细描述..."></textarea></div>
+      <button class="btn b1 b-block" @click="saveProd">保存商品</button>
+    </div>
+  </div>
+
+  <!-- Category Form Modal -->
+  <div v-if="modal==='cat'" class="mask" @click.self="modal=''">
+    <div class="modal" style="max-width:400px">
+      <h3>🏷️ {{editCat?'编辑':'新增'}}分类<button class="close" @click="modal=''">&times;</button></h3>
+      <div class="fg"><label>名称</label><input v-model="cf.name"></div>
+      <div class="fr"><div class="fg"><label>图标 Emoji</label><input v-model="cf.icon" placeholder="📱"></div><div class="fg"><label>排序</label><input type="number" v-model.number="cf.sort" min="0"></div></div>
+      <button class="btn b1 b-block" @click="saveCat">保存分类</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<script>
+/* ========== DATA INIT ========== */
+const D_CAT=[
+  {id:1,name:'手机数码',icon:'📱',sort:1,status:1},{id:2,name:'电脑办公',icon:'💻',sort:2,status:1},
+  {id:3,name:'家用电器',icon:'🏠',sort:3,status:1},{id:4,name:'服饰鞋包',icon:'👗',sort:4,status:1},
+  {id:5,name:'食品饮料',icon:'🍜',sort:5,status:1},{id:6,name:'运动户外',icon:'⚽',sort:6,status:1},
+];
+const D_PROD=[
+  {id:1,name:'iPhone 15 Pro Max 256GB 钛金属',categoryId:1,brand:'Apple',price:9999,stock:100,sales:5230,status:1,emoji:'📱',bg:'bg-tech',description:'A17 Pro 芯片 · 钛金属设计\n4800万像素主摄 + 5倍光学变焦\n超瓷晶面板 · USB-C · 全天续航'},
+  {id:2,name:'华为 Mate 60 Pro 256GB 旗舰手机',categoryId:1,brand:'华为',price:6999,stock:200,sales:8920,status:1,emoji:'📱',bg:'bg-grape',description:'麒麟芯片 · 卫星通话\n超可靠玄武架构 · 昆仑玻璃\nXMAGE 影像系统 · 66W快充'},
+  {id:3,name:'小米 14 Pro 512GB 徕卡影像',categoryId:1,brand:'小米',price:4999,stock:300,sales:12000,status:1,emoji:'📱',bg:'bg-cool',description:'骁龙 8 Gen3 旗舰芯片\n徕卡 Summilux 光学镜头\n2K 华星光电 C8 屏幕'},
+  {id:4,name:'AirPods Pro 2 主动降噪耳机',categoryId:1,brand:'Apple',price:1799,stock:500,sales:21000,status:1,emoji:'🎧',bg:'bg-stone',description:'自适应音频 · H2芯片驱动\n主动降噪 + 通透模式\nUSB-C 充电盒 · 6小时续航'},
+  {id:5,name:'MacBook Pro 14 M3 Pro 笔记本',categoryId:2,brand:'Apple',price:14999,stock:50,sales:3100,status:1,emoji:'💻',bg:'bg-tech',description:'M3 Pro 芯片 · 18GB 统一内存\n14.2 英寸 Liquid Retina XDR\n长达 17 小时电池续航'},
+  {id:6,name:'联想 ThinkPad X1 Carbon 超薄本',categoryId:2,brand:'联想',price:9999,stock:80,sales:4200,status:1,emoji:'💻',bg:'bg-stone',description:'i7-1365U 处理器\n14 英寸 2.8K OLED 屏幕\n1.12kg 极致轻薄商务本'},
+  {id:7,name:'戴尔 U2723QE 27寸4K专业显示器',categoryId:2,brand:'戴尔',price:3999,stock:120,sales:6500,status:1,emoji:'🖥️',bg:'bg-sky',description:'27 英寸 4K IPS Black 面板\nUSB-C 90W PD 供电\nHDR 400 · 99% sRGB'},
+  {id:8,name:'海尔 470L 十字对开门冰箱',categoryId:3,brand:'海尔',price:3999,stock:60,sales:2500,status:1,emoji:'🧊',bg:'bg-cool',description:'470L 超大容量\n一级能效变频压缩机\n干湿分储 · 全空间保鲜'},
+  {id:9,name:'海尔 10KG 全自动滚筒洗衣机',categoryId:3,brand:'海尔',price:2999,stock:100,sales:4500,status:1,emoji:'🫧',bg:'bg-sky',description:'10KG 大容量滚筒\n直驱变频电机 · 静音洗\n蒸汽除菌 · 525mm大筒径'},
+  {id:10,name:'美的 1.5匹 新一级能效空调',categoryId:3,brand:'美的',price:2599,stock:150,sales:7800,status:1,emoji:'❄️',bg:'bg-stone',description:'全直流变频 · 舒适柔风\n新一级能效 · 省电节能\n智能WiFi · 语音控制'},
+  {id:11,name:'优衣库 男士轻薄羽绒服',categoryId:4,brand:'优衣库',price:499,stock:500,sales:32000,status:1,emoji:'🧥',bg:'bg-warm',description:'高品质白鸭绒 · 保暖不臃肿\n轻量便携 · 可收纳设计\n防泼水面料 · 多色可选'},
+  {id:12,name:'Nike Air Force 1 经典低帮板鞋',categoryId:4,brand:'Nike',price:799,stock:300,sales:56000,status:1,emoji:'👟',bg:'bg-stone',description:'经典 Air Force 1 低帮\n全白百搭配色 · 四季穿着\nAir 气垫缓震 · 耐磨橡胶底'},
+  {id:13,name:'三只松鼠坚果大礼包 1540g',categoryId:5,brand:'三只松鼠',price:128,stock:1000,sales:89000,status:1,emoji:'🥜',bg:'bg-warm',description:'精选8种混合坚果\n每日坚果便携小包装\n年货送礼优选 · 新鲜锁味'},
+  {id:14,name:'农夫山泉天然水 550ml×24瓶',categoryId:5,brand:'农夫山泉',price:36,stock:2000,sales:150000,status:1,emoji:'💧',bg:'bg-sky',description:'天然弱碱性饮用水\n千岛湖优质水源地\n清甜口感 · 家庭囤货装'},
+  {id:15,name:'索尼 WH-1000XM5 头戴降噪耳机',categoryId:1,brand:'索尼',price:2499,stock:200,sales:6700,status:1,emoji:'🎧',bg:'bg-stone',description:'行业领先主动降噪\n30小时超长续航\n多点连接 · 轻量佩戴'},
+  {id:16,name:'iPad Air M2 11英寸平板电脑',categoryId:1,brand:'Apple',price:4799,stock:150,sales:8900,status:1,emoji:'📱',bg:'bg-grape',description:'M2 芯片 · 图形性能翻倍\n11 英寸 Liquid Retina 屏\nApple Pencil Pro 支持'},
+  {id:17,name:'Lululemon Align 女士瑜伽裤',categoryId:6,brand:'Lululemon',price:850,stock:400,sales:28000,status:1,emoji:'👖',bg:'bg-pink',description:'Nulu™ 面料 · 如裸肤般轻盈\n四向弹力 · 贴合无束缚\n高腰设计 · 瑜伽跑步日常'},
+  {id:18,name:'迪卡侬 专业登山双肩背包 40L',categoryId:6,brand:'迪卡侬',price:299,stock:600,sales:15000,status:1,emoji:'🎒',bg:'bg-cool',description:'40L 大容量 · 分区收纳\n防泼水面料 · 背负系统\n适合徒步登山短途旅行'},
+  {id:19,name:'戴森 V15 Detect 无绳吸尘器',categoryId:3,brand:'戴森',price:4999,stock:80,sales:3400,status:1,emoji:'🧹',bg:'bg-orange',description:'激光探测微尘 · 可视化显示\n240AW 强劲吸力\n整机密封 HEPA 过滤系统'},
+  {id:20,name:'星巴克 臻选咖啡豆礼盒 200g×3',categoryId:5,brand:'星巴克',price:268,stock:300,sales:9500,status:1,emoji:'☕',bg:'bg-warm',description:'臻选系列三款精品豆\n意式/中度/深度烘焙\n精美礼盒 · 送礼自用皆宜'},
+];
+const D_SKU=[
+  {id:1,pid:1,skuName:'原色钛金属 256GB',attrs:'颜色:原色钛金属 / 存储:256GB',price:9999,stock:30},
+  {id:2,pid:1,skuName:'蓝色钛金属 256GB',attrs:'颜色:蓝色钛金属 / 存储:256GB',price:9999,stock:30},
+  {id:3,pid:1,skuName:'原色钛金属 512GB',attrs:'颜色:原色钛金属 / 存储:512GB',price:11999,stock:20},
+  {id:4,pid:1,skuName:'原色钛金属 1TB',attrs:'颜色:原色钛金属 / 存储:1TB',price:13999,stock:20},
+  {id:5,pid:2,skuName:'雅丹黑 256GB',attrs:'颜色:雅丹黑 / 存储:256GB',price:6999,stock:100},
+  {id:6,pid:2,skuName:'雅川青 512GB',attrs:'颜色:雅川青 / 存储:512GB',price:7999,stock:80},
+  {id:7,pid:3,skuName:'黑色 512GB',attrs:'颜色:黑色 / 存储:512GB',price:4999,stock:150},
+  {id:8,pid:3,skuName:'白色 512GB',attrs:'颜色:白色 / 存储:512GB',price:4999,stock:150},
+  {id:9,pid:4,skuName:'USB-C 标准版',attrs:'接口:USB-C',price:1799,stock:500},
+  {id:10,pid:5,skuName:'深空黑 M3Pro 18G/512G',attrs:'颜色:深空黑 / 芯片:M3 Pro',price:14999,stock:25},
+  {id:11,pid:5,skuName:'银色 M3Pro 36G/1T',attrs:'颜色:银色 / 芯片:M3 Pro 36G',price:19999,stock:15},
+  {id:12,pid:6,skuName:'i7 16GB/512GB',attrs:'CPU:i7 / 内存:16GB',price:9999,stock:40},
+  {id:13,pid:6,skuName:'i7 32GB/1TB',attrs:'CPU:i7 / 内存:32GB',price:11999,stock:40},
+  {id:14,pid:7,skuName:'标准版',attrs:'默认规格',price:3999,stock:120},
+  {id:15,pid:8,skuName:'白色',attrs:'颜色:白色',price:3999,stock:60},
+  {id:16,pid:9,skuName:'银色 10KG',attrs:'颜色:银色',price:2999,stock:100},
+  {id:17,pid:10,skuName:'白色 1.5匹',attrs:'颜色:白色 / 匹数:1.5P',price:2599,stock:150},
+  {id:18,pid:11,skuName:'黑色 L',attrs:'颜色:黑色 / 尺码:L',price:499,stock:200},
+  {id:19,pid:11,skuName:'深蓝 L',attrs:'颜色:深蓝 / 尺码:L',price:499,stock:150},
+  {id:20,pid:11,skuName:'黑色 XL',attrs:'颜色:黑色 / 尺码:XL',price:499,stock:150},
+  {id:21,pid:12,skuName:'白色 42',attrs:'颜色:全白 / 尺码:42',price:799,stock:100},
+  {id:22,pid:12,skuName:'白色 43',attrs:'颜色:全白 / 尺码:43',price:799,stock:100},
+  {id:23,pid:12,skuName:'白色 44',attrs:'颜色:全白 / 尺码:44',price:799,stock:100},
+  {id:24,pid:13,skuName:'经典款 1540g',attrs:'规格:经典款',price:128,stock:1000},
+  {id:25,pid:14,skuName:'24瓶整箱',attrs:'规格:550ml×24',price:36,stock:2000},
+  {id:26,pid:15,skuName:'黑色',attrs:'颜色:黑色',price:2499,stock:100},
+  {id:27,pid:15,skuName:'铂金银',attrs:'颜色:铂金银',price:2499,stock:100},
+  {id:28,pid:16,skuName:'星光色 128GB',attrs:'颜色:星光色 / 存储:128GB',price:4799,stock:80},
+  {id:29,pid:16,skuName:'深空灰 256GB',attrs:'颜色:深空灰 / 存储:256GB',price:5499,stock:70},
+  {id:30,pid:17,skuName:'黑色 S',attrs:'颜色:黑色 / 尺码:S',price:850,stock:100},
+  {id:31,pid:17,skuName:'黑色 M',attrs:'颜色:黑色 / 尺码:M',price:850,stock:150},
+  {id:32,pid:17,skuName:'藏蓝 M',attrs:'颜色:藏蓝 / 尺码:M',price:850,stock:150},
+  {id:33,pid:18,skuName:'黑色 40L',attrs:'颜色:黑色 / 容量:40L',price:299,stock:300},
+  {id:34,pid:18,skuName:'军绿 40L',attrs:'颜色:军绿 / 容量:40L',price:299,stock:300},
+  {id:35,pid:19,skuName:'标准版',attrs:'默认规格',price:4999,stock:80},
+  {id:36,pid:20,skuName:'礼盒装',attrs:'规格:200g×3',price:268,stock:300},
+];
+const D_USR=[
+  {id:1,username:'admin',password:'admin123',nickname:'管理员',phone:'138****0000',email:'admin@shop.com',role:1,status:1,createTime:'2025-01-01 10:00'},
+  {id:2,username:'testuser',password:'123456',nickname:'测试用户',phone:'138****0001',email:'test@shop.com',role:0,status:1,createTime:'2025-02-15 14:30'},
+];
+const D_ADDR=[
+  {id:1,uid:2,name:'张三',phone:'13812345678',prov:'浙江省',city:'杭州市',dist:'西湖区',detail:'文三路 123 号 2 栋 501',def:true},
+  {id:2,uid:2,name:'李四',phone:'13987654321',prov:'浙江省',city:'杭州市',dist:'余杭区',detail:'未来科技城 456 号',def:false},
+];
+
+// Storage
+function L(k,d){try{const v=localStorage.getItem('S_'+k);return v?JSON.parse(v):d}catch{return d}}
+function S(k,v){localStorage.setItem('S_'+k,JSON.stringify(v))}
+function init(){
+  if(!localStorage.getItem('S_v')){
+    S('cats',D_CAT);S('prods',D_PROD);S('skus',D_SKU);S('users',D_USR);S('addrs',D_ADDR);S('ords',[]);
+    S('nid',{u:3,p:21,s:37,c:7,a:3,o:1});localStorage.setItem('S_v','2');
+  }
+}
+function nid(t){const o=L('nid',{});const id=o[t]||1;o[t]=id+1;S('nid',o);return id}
+function now(){const d=new Date(),p=n=>(''+n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`}
+init();
+
+// Auto-login: admin account
+(function(){
+  if(!L('me',null)){
+    const us=L('users',[]),u=us.find(x=>x.username==='admin');
+    if(u){S('me',u)}
+  }
+})();
+
+/* ========== VUE APP ========== */
+const{createApp,ref,computed,watch}=Vue;
+createApp({setup(){
+  const pg=ref('home'),modal=ref(''),navOpen=ref(true);
+  const me=ref(L('me',null));
+  const toasts=ref([]);
+
+  // ---- helpers ----
+  const fmt=v=>Number(v).toFixed(2);
+  function toast(msg,type='info',icon=''){
+    const icons={ok:'✅',err:'❌',info:'💡'};
+    const t={id:Date.now(),msg,type,icon:icon||icons[type]||'💡'};
+    toasts.value.push(t);setTimeout(()=>{toasts.value=toasts.value.filter(x=>x.id!==t.id)},2500);
+  }
+  function go(p){
+    if(['cart','orders','checkout','profile'].includes(p)&&!me.value){modal.value='login';return}
+    if(p.startsWith('admin')&&(!me.value||me.value.role!==1)){toast('需要管理员权限','err');return}
+    pg.value=p;curPg.value=1;window.scrollTo({top:0,behavior:'smooth'});
+    if(p==='profile'&&me.value){pf.value={nick:me.value.nickname||'',phone:me.value.phone||'',email:me.value.email||''}}
+  }
+  function openModal(m){modal.value=m}
+
+  // ---- DATA ----
+  const allCats=computed(()=>L('cats',[]));
+  const cats=computed(()=>allCats.value.filter(c=>c.status));
+  const allProds=computed(()=>L('prods',[]));
+  const allUsers=computed(()=>L('users',[]));
+  const allOrds=computed(()=>L('ords',[]));
+  function catName(id){const c=L('cats',[]).find(x=>x.id===id);return c?c.name:''}
+  function prodEmoji(id){const p=L('prods',[]).find(x=>x.id===id);return p?.emoji||'📦'}
+  function prodBg(id){const p=L('prods',[]).find(x=>x.id===id);return p?.bg||'bg-stone'}
+  function uName(id){const u=L('users',[]).find(x=>x.id===id);return u?u.nickname||u.username:'未知'}
+
+  // ---- HOME ----
+  const kw=ref(''),fCat=ref(null),fSort=ref('default'),curPg=ref(1),PZ=12;
+  const fpList=computed(()=>{
+    let ls=allProds.value.filter(p=>p.status);
+    if(fCat.value)ls=ls.filter(p=>p.categoryId===fCat.value);
+    if(kw.value){const k=kw.value.toLowerCase();ls=ls.filter(p=>p.name.toLowerCase().includes(k)||p.brand.toLowerCase().includes(k))}
+    const s=fSort.value;
+    if(s==='priceAsc')ls=[...ls].sort((a,b)=>a.price-b.price);
+    else if(s==='priceDesc')ls=[...ls].sort((a,b)=>b.price-a.price);
+    else if(s==='sales')ls=[...ls].sort((a,b)=>b.sales-a.sales);
+    else if(s==='newest')ls=[...ls].sort((a,b)=>b.id-a.id);
+    return ls;
+  });
+  const totalPg=computed(()=>Math.ceil(fpList.value.length/PZ)||1);
+  const pgList=computed(()=>{const s=(curPg.value-1)*PZ;return fpList.value.slice(s,s+PZ)});
+  const pgBtns=computed(()=>{
+    const t=totalPg.value,c=curPg.value,r=[];
+    if(t<=7){for(let i=1;i<=t;i++)r.push(i);return r}
+    r.push(1);if(c>3)r.push('...');
+    for(let i=Math.max(2,c-1);i<=Math.min(t-1,c+1);i++)r.push(i);
+    if(c<t-2)r.push('...');r.push(t);return r;
+  });
+  function doSearch(){curPg.value=1;if(pg.value!=='home')pg.value='home'}
+  watch([fCat,fSort],()=>curPg.value=1);
+
+  // ---- DETAIL ----
+  const dp=ref(null),dSkus=ref([]),curSku=ref(null),bQty=ref(1);
+  function goDetail(id){
+    dp.value=L('prods',[]).find(p=>p.id===id);
+    dSkus.value=L('skus',[]).filter(s=>s.pid===id);
+    curSku.value=dSkus.value[0]||null;bQty.value=1;
+    pg.value='detail';window.scrollTo({top:0});
+  }
+
+  // ---- AUTH ----
+  const lf=ref({u:'',p:''}),rf=ref({u:'',p:'',p2:'',nick:'',phone:''});
+  function doLogin(){
+    const us=L('users',[]),u=us.find(x=>x.username===lf.value.u&&x.password===lf.value.p);
+    if(!u){toast('用户名或密码错误','err');return}
+    if(!u.status){toast('账号已被禁用','err');return}
+    me.value=u;S('me',u);cart.value=L('cart_'+u.id,[]);modal.value='';lf.value={u:'',p:''};toast('登录成功','ok');
+  }
+  function doReg(){
+    const{u,p,p2,nick,phone}=rf.value;
+    if(!u||!p){toast('请填写用户名和密码','err');return}
+    if(u.length<3){toast('用户名至少3个字符','err');return}
+    if(p.length<6){toast('密码至少6位','err');return}
+    if(p!==p2){toast('两次密码不一致','err');return}
+    const us=L('users',[]);if(us.find(x=>x.username===u)){toast('用户名已存在','err');return}
+    const nu={id:nid('u'),username:u,password:p,nickname:nick||u,phone:phone||'',email:'',role:0,status:1,createTime:now()};
+    us.push(nu);S('users',us);me.value=nu;S('me',nu);cart.value=[];modal.value='';
+    rf.value={u:'',p:'',p2:'',nick:'',phone:''};toast('注册成功','ok');
+  }
+  function logout(){me.value=null;localStorage.removeItem('S_me');cart.value=[];pg.value='home';toast('已退出')}
+
+  // ---- PROFILE ----
+  const pf=ref({nick:'',phone:'',email:''}),pw=ref({old:'',n1:'',n2:''});
+  function saveProf(){
+    const us=L('users',[]),u=us.find(x=>x.id===me.value.id);
+    if(u){u.nickname=pf.value.nick;u.phone=pf.value.phone;u.email=pf.value.email;S('users',us);me.value={...u};S('me',u);toast('已保存','ok')}
+  }
+  function chgPwd(){
+    if(pw.value.old!==me.value.password){toast('原密码错误','err');return}
+    if(pw.value.n1.length<6){toast('新密码至少6位','err');return}
+    if(pw.value.n1!==pw.value.n2){toast('两次不一致','err');return}
+    const us=L('users',[]),u=us.find(x=>x.id===me.value.id);
+    if(u){u.password=pw.value.n1;S('users',us);me.value={...u};S('me',u);pw.value={old:'',n1:'',n2:''};toast('密码已修改','ok')}
+  }
+
+  // ---- ADDRESS ----
+  const af=ref({name:'',phone:'',prov:'',city:'',dist:'',detail:'',def:false}),editAddr=ref(null);
+  const myAddrs=computed(()=>L('addrs',[]).filter(a=>a.uid===me.value?.id));
+  function editAddrFn(a){editAddr.value=a.id;af.value={name:a.name,phone:a.phone,prov:a.prov,city:a.city,dist:a.dist,detail:a.detail,def:!!a.def};modal.value='addr'}
+  function saveAddr(){
+    const f=af.value;if(!f.name||!f.phone||!f.prov||!f.city||!f.dist||!f.detail){toast('请填写完整','err');return}
+    const as=L('addrs',[]);
+    if(f.def)as.filter(a=>a.uid===me.value.id).forEach(a=>a.def=false);
+    if(editAddr.value){const a=as.find(x=>x.id===editAddr.value);if(a)Object.assign(a,{name:f.name,phone:f.phone,prov:f.prov,city:f.city,dist:f.dist,detail:f.detail,def:f.def})}
+    else as.push({id:nid('a'),uid:me.value.id,name:f.name,phone:f.phone,prov:f.prov,city:f.city,dist:f.dist,detail:f.detail,def:f.def});
+    S('addrs',as);modal.value='';editAddr.value=null;af.value={name:'',phone:'',prov:'',city:'',dist:'',detail:'',def:false};toast('已保存','ok');
+  }
+  function delAddr(id){S('addrs',L('addrs',[]).filter(a=>a.id!==id));toast('已删除')}
+  function setDef(id){const as=L('addrs',[]);as.filter(a=>a.uid===me.value.id).forEach(a=>a.def=a.id===id);S('addrs',as);toast('已设为默认','ok')}
+
+  // ---- CART ----
+  const cart=ref(L('cart_'+(me.value?.id||0),[]));
+  const cartNum=computed(()=>cart.value.reduce((a,b)=>a+b.qty,0));
+  const allCk=computed(()=>cart.value.length>0&&cart.value.every(i=>i.ck));
+  const ckCnt=computed(()=>cart.value.filter(i=>i.ck).reduce((a,b)=>a+b.qty,0));
+  const cartSum=computed(()=>cart.value.filter(i=>i.ck).reduce((a,b)=>a+b.price*b.qty,0));
+  const ckItems=computed(()=>cart.value.filter(i=>i.ck));
+  function sCart(){if(me.value)S('cart_'+me.value.id,cart.value)}
+  function addCart(){
+    if(!me.value){modal.value='login';return}
+    if(!curSku.value&&dSkus.value.length){toast('请选择规格','err');return}
+    const sku=curSku.value,p=dp.value;
+    const sid=sku?sku.id:p.id*1000;
+    const ex=cart.value.find(i=>i.skuId===sid);
+    if(ex){ex.qty+=bQty.value}
+    else{cart.value.push({pid:p.id,skuId:sid,name:p.name,attrs:sku?sku.attrs:'默认',price:sku?sku.price:p.price,qty:bQty.value,ck:true})}
+    sCart();toast('已加入购物车','ok');
+  }
+  function cQty(i,d){cart.value[i].qty=Math.max(1,cart.value[i].qty+d);sCart()}
+  function rmCart(i){cart.value.splice(i,1);sCart()}
+  function rmCk(){cart.value=cart.value.filter(i=>!i.ck);sCart()}
+  function ckAll(v){cart.value.forEach(i=>i.ck=v);sCart()}
+
+  // ---- CHECKOUT & ORDER ----
+  const selAddr=ref(null),oRemark=ref(''),oTab=ref(null),aoTab=ref(null);
+  const oLabels=['待付款','待发货','待收货','已完成','已取消','退款中','已退款'];
+  function goChk(){
+    if(!ckCnt.value){toast('请选择商品','err');return}
+    const d=myAddrs.value.find(a=>a.def);selAddr.value=d?d.id:(myAddrs.value[0]?.id||null);
+    oRemark.value='';pg.value='checkout';window.scrollTo({top:0});
+  }
+  function submitOrder(){
+    if(!selAddr.value){toast('请选择地址','err');return}
+    const addr=L('addrs',[]).find(a=>a.id===selAddr.value);
+    const items=ckItems.value.map(i=>({...i}));
+    const total=cartSum.value;
+    const no='ORD'+Date.now()+String(Math.random()).slice(2,5);
+    const ord={no,uid:me.value.id,total,pay:total,freight:0,st:0,time:now(),
+      addr:`${addr.name} ${addr.phone} ${addr.prov}${addr.city}${addr.dist}${addr.detail}`,
+      remark:oRemark.value,items};
+    const skus=L('skus',[]),prods=L('prods',[]);
+    for(const it of items){
+      const sk=skus.find(s=>s.id===it.skuId);if(sk)sk.stock=Math.max(0,sk.stock-it.qty);
+      const p=prods.find(x=>x.id===it.pid);if(p){p.stock=Math.max(0,p.stock-it.qty);p.sales+=it.qty}
+    }
+    S('skus',skus);S('prods',prods);
+    const os=L('ords',[]);os.unshift(ord);S('ords',os);
+    cart.value=cart.value.filter(i=>!i.ck);sCart();
+    toast('下单成功！','ok');pg.value='orders';
+  }
+  const myOrds=computed(()=>{const os=L('ords',[]).filter(o=>o.uid===me.value?.id);return oTab.value!==null?os.filter(o=>o.st===oTab.value):os});
+  function restoreStock(items){
+    const skus=L('skus',[]),prods=L('prods',[]);
+    for(const it of items){const sk=skus.find(s=>s.id===it.skuId);if(sk)sk.stock+=it.qty;const p=prods.find(x=>x.id===it.pid);if(p){p.stock+=it.qty;p.sales=Math.max(0,p.sales-it.qty)}}
+    S('skus',skus);S('prods',prods);
+  }
+  function payOrd(no){const os=L('ords',[]),o=os.find(x=>x.no===no);if(o){o.st=1;o.payTime=now();S('ords',os);toast('支付成功','ok')}}
+  function cancelOrd(no){const os=L('ords',[]),o=os.find(x=>x.no===no);if(o){o.st=4;restoreStock(o.items);S('ords',os);toast('已取消')}}
+  function recvOrd(no){const os=L('ords',[]),o=os.find(x=>x.no===no);if(o){o.st=3;o.recvTime=now();S('ords',os);toast('已确认收货','ok')}}
+
+  // ---- ADMIN ----
+  const adOrdList=computed(()=>{const os=L('ords',[]);return aoTab.value!==null?os.filter(o=>o.st===aoTab.value):os});
+  function adShip(no){const os=L('ords',[]),o=os.find(x=>x.no===no);if(o){o.st=2;o.shipTime=now();S('ords',os);toast('已发货','ok')}}
+  function adRefund(no){const os=L('ords',[]),o=os.find(x=>x.no===no);if(o){o.st=6;restoreStock(o.items);S('ords',os);toast('已退款','ok')}}
+  function togUser(u){const us=L('users',[]),t=us.find(x=>x.id===u.id);if(t){t.status=t.status?0:1;S('users',us);toast(t.status?'已启用':'已禁用','ok')}}
+
+  // Admin Product
+  const editProd=ref(null),prdf=ref({name:'',catId:null,brand:'',price:0,stock:0,emoji:'📦',bg:'bg-stone',desc:''});
+  function openProdForm(p){editProd.value=p;prdf.value=p?{name:p.name,catId:p.categoryId,brand:p.brand,price:p.price,stock:p.stock,emoji:p.emoji||'📦',bg:p.bg||'bg-stone',desc:p.description||''}:{name:'',catId:cats.value[0]?.id,brand:'',price:0,stock:0,emoji:'📦',bg:'bg-stone',desc:''};modal.value='prod'}
+  function saveProd(){
+    const f=prdf.value;if(!f.name){toast('请填商品名','err');return}
+    const ps=L('prods',[]);
+    if(editProd.value){const p=ps.find(x=>x.id===editProd.value.id);if(p){p.name=f.name;p.categoryId=f.catId;p.brand=f.brand;p.price=f.price;p.stock=f.stock;p.emoji=f.emoji;p.bg=f.bg;p.description=f.desc}}
+    else ps.push({id:nid('p'),name:f.name,categoryId:f.catId,brand:f.brand,price:f.price,stock:f.stock,emoji:f.emoji,bg:f.bg,description:f.desc,sales:0,status:1});
+    S('prods',ps);modal.value='';toast('已保存','ok');
+  }
+  function togProd(p){const ps=L('prods',[]),t=ps.find(x=>x.id===p.id);if(t){t.status=t.status?0:1;S('prods',ps);toast(t.status?'已上架':'已下架','ok')}}
+  function delProd(id){S('prods',L('prods',[]).filter(p=>p.id!==id));toast('已删除')}
+
+  // Admin Category
+  const editCat=ref(null),cf=ref({name:'',icon:'📦',sort:0});
+  function openCatForm(c){editCat.value=c;cf.value=c?{name:c.name,icon:c.icon||'📦',sort:c.sort}:{name:'',icon:'📦',sort:0};modal.value='cat'}
+  function saveCat(){
+    if(!cf.value.name){toast('请填名称','err');return}
+    const cs=L('cats',[]);
+    if(editCat.value){const c=cs.find(x=>x.id===editCat.value.id);if(c){c.name=cf.value.name;c.icon=cf.value.icon;c.sort=cf.value.sort}}
+    else cs.push({id:nid('c'),name:cf.value.name,icon:cf.value.icon,sort:cf.value.sort,status:1});
+    S('cats',cs);modal.value='';toast('已保存','ok');
+  }
+  function delCat(id){
+    if(L('prods',[]).some(p=>p.categoryId===id)){toast('该分类下有商品','err');return}
+    S('cats',L('cats',[]).filter(c=>c.id!==id));toast('已删除');
+  }
+
+  // Stats
+  const st=computed(()=>{
+    const os=L('ords',[]),ps=L('prods',[]).filter(p=>p.status),us=L('users',[]);
+    const paid=os.filter(o=>[1,2,3].includes(o.st));
+    const sales=paid.reduce((a,o)=>a+o.pay,0);
+    const td=now().slice(0,10);
+    const tOrd=os.filter(o=>o.time.startsWith(td));
+    const tSale=tOrd.filter(o=>[1,2,3].includes(o.st)).reduce((a,o)=>a+o.pay,0);
+    return{users:us.length,prods:ps.length,ords:os.length,sales,todayOrd:tOrd.length,todaySale:tSale,
+      waitShip:os.filter(o=>o.st===1).length,waitRefund:os.filter(o=>o.st===5).length};
+  });
+
+  return{
+    pg,modal,navOpen,me,toasts,kw,fCat,fSort,curPg,totalPg,fpList,pgList,pgBtns,
+    dp,dSkus,curSku,bQty,
+    cart,cartNum,allCk,ckCnt,cartSum,ckItems,
+    selAddr,oRemark,oTab,aoTab,oLabels,
+    cats,allCats,allProds,allUsers,allOrds,myAddrs,myOrds,adOrdList,st,
+    lf,rf,pf,pw,af,prdf,cf,editAddr,editProd,editCat,
+    fmt,toast,go,openModal,doSearch,goDetail,catName,prodEmoji,prodBg,uName,
+    doLogin,doReg,logout,saveProf,chgPwd,
+    editAddrFn,saveAddr,delAddr,setDef,
+    addCart,cQty,rmCart,rmCk,ckAll,
+    goChk,submitOrder,payOrd,cancelOrd,recvOrd,
+    adShip,adRefund,togUser,
+    openProdForm,saveProd,togProd,delProd,
+    openCatForm,saveCat,delCat,
+    restoreStock,
+  };
+}}).mount('#app');
+</script>
+</body>
+</html>
