@@ -67,7 +67,26 @@ public class ProductServiceImpl extends ServiceImpl<ProductMapper, Product> impl
 
     @Override
     public IPage<ProductVO> searchProducts(ProductQueryDTO query) {
-        return listProducts(query);
+        Page<Product> page = new Page<>(query.getPageNum(), query.getPageSize());
+        LambdaQueryWrapper<Product> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(Product::getStatus, 1);
+
+        if (StrUtil.isNotBlank(query.getKeyword())) {
+            wrapper.and(w -> w
+                    .like(Product::getName, query.getKeyword())
+                    .or()
+                    .like(Product::getDescription, query.getKeyword()));
+        }
+        if (query.getCategoryId() != null) {
+            wrapper.eq(Product::getCategoryId, query.getCategoryId());
+        }
+        if (StrUtil.isNotBlank(query.getBrand())) {
+            wrapper.eq(Product::getBrand, query.getBrand());
+        }
+
+        applySorting(wrapper, query.getSortBy());
+        IPage<Product> productPage = page(page, wrapper);
+        return productPage.convert(this::toProductVO);
     }
 
     private LambdaQueryWrapper<Product> buildQueryWrapper(ProductQueryDTO query) {

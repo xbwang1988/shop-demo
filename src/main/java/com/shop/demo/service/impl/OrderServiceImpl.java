@@ -91,15 +91,11 @@ public class OrderServiceImpl extends ServiceImpl<OrderMapper, Order> implements
         List<OrderItem> orderItems = new ArrayList<>();
 
         for (CartItemVO cartItem : checkedItems) {
-            // 检查库存
-            ProductSku sku = productSkuMapper.selectById(cartItem.getSkuId());
-            if (sku == null || sku.getStock() < cartItem.getQuantity()) {
+            // 原子扣减库存，防止超卖
+            int rows = productSkuMapper.deductStock(cartItem.getSkuId(), cartItem.getQuantity());
+            if (rows == 0) {
                 throw new BusinessException("商品 " + cartItem.getProductName() + " 库存不足");
             }
-
-            // 扣减库存
-            sku.setStock(sku.getStock() - cartItem.getQuantity());
-            productSkuMapper.updateById(sku);
 
             // 创建订单项
             OrderItem item = new OrderItem();
@@ -222,11 +218,7 @@ public class OrderServiceImpl extends ServiceImpl<OrderMapper, Order> implements
         List<OrderItem> items = orderItemMapper.selectList(
                 new LambdaQueryWrapper<OrderItem>().eq(OrderItem::getOrderId, orderId));
         for (OrderItem item : items) {
-            ProductSku sku = productSkuMapper.selectById(item.getSkuId());
-            if (sku != null) {
-                sku.setStock(sku.getStock() + item.getQuantity());
-                productSkuMapper.updateById(sku);
-            }
+            productSkuMapper.restoreStock(item.getSkuId(), item.getQuantity());
         }
     }
 

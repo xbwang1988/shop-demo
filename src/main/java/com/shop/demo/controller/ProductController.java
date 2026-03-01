@@ -8,6 +8,7 @@ import com.shop.demo.vo.ProductDetailVO;
 import com.shop.demo.vo.ProductVO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,7 +22,7 @@ public class ProductController {
 
     @GetMapping("/list")
     @Operation(summary = "商品列表")
-    public Result<IPage<ProductVO>> listProducts(ProductQueryDTO query) {
+    public Result<IPage<ProductVO>> listProducts(@Valid ProductQueryDTO query) {
         return Result.success(productService.listProducts(query));
     }
 
@@ -33,7 +34,7 @@ public class ProductController {
 
     @GetMapping("/search")
     @Operation(summary = "商品搜索")
-    public Result<IPage<ProductVO>> searchProducts(ProductQueryDTO query) {
+    public Result<IPage<ProductVO>> searchProducts(@Valid ProductQueryDTO query) {
         return Result.success(productService.searchProducts(query));
     }
 }

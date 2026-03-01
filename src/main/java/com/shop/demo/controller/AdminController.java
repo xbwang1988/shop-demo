@@ -11,12 +11,16 @@ import com.shop.demo.vo.UserVO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/admin")
 @RequiredArgsConstructor
+@Validated
 @Tag(name = "后台管理接口")
 public class AdminController {
 
@@ -80,8 +84,8 @@ public class AdminController {
     @GetMapping("/order/list")
     @Operation(summary = "订单管理列表")
     public Result<IPage<OrderVO>> listAllOrders(@RequestParam(required = false) Integer status,
-                                                 @RequestParam(defaultValue = "1") Integer pageNum,
-                                                 @RequestParam(defaultValue = "10") Integer pageSize) {
+                                                 @RequestParam(defaultValue = "1") @Min(1) Integer pageNum,
+                                                 @RequestParam(defaultValue = "10") @Min(1) @Max(100) Integer pageSize) {
         return Result.success(adminService.listAllOrders(status, pageNum, pageSize));
     }
 
@@ -103,8 +107,8 @@ public class AdminController {
 
     @GetMapping("/user/list")
     @Operation(summary = "用户列表")
-    public Result<IPage<UserVO>> listUsers(@RequestParam(defaultValue = "1") Integer pageNum,
-                                            @RequestParam(defaultValue = "10") Integer pageSize) {
+    public Result<IPage<UserVO>> listUsers(@RequestParam(defaultValue = "1") @Min(1) Integer pageNum,
+                                            @RequestParam(defaultValue = "10") @Min(1) @Max(100) Integer pageSize) {
         return Result.success(adminService.listUsers(pageNum, pageSize));
     }
 
