@@ -39,7 +39,7 @@ public class CartServiceImpl implements CartService {
         // 更新价格和库存信息
         for (CartItemVO item : list) {
             ProductSku sku = productSkuMapper.selectById(item.getSkuId());
-            if (sku != null) {
+            if (sku != null && sku.getPrice() != null) {
                 item.setPrice(sku.getPrice());
                 item.setStock(sku.getStock());
                 item.setTotalPrice(sku.getPrice().multiply(BigDecimal.valueOf(item.getQuantity())));
@@ -86,6 +86,12 @@ public class CartServiceImpl implements CartService {
 
     @Override
     public void updateQuantity(Long userId, Long skuId, Integer quantity) {
+        if (quantity < 1) {
+            throw new BusinessException("商品数量至少为1");
+        }
+        if (quantity > 999) {
+            throw new BusinessException("商品数量不能超过999");
+        }
         String key = CART_KEY_PREFIX + userId;
         String hashKey = String.valueOf(skuId);
         HashOperations<String, String, CartItemVO> ops = redisTemplate.opsForHash();

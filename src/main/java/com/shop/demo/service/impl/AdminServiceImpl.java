@@ -173,15 +173,11 @@ public class AdminServiceImpl implements AdminService {
                 && order.getStatus() != OrderStatus.PAID.getCode()) {
             throw new BusinessException("订单状态不允许退款");
         }
-        // 恢复库存
+        // 原子恢复库存
         List<OrderItem> items = orderItemMapper.selectList(
                 new LambdaQueryWrapper<OrderItem>().eq(OrderItem::getOrderId, order.getId()));
         for (OrderItem item : items) {
-            ProductSku sku = productSkuMapper.selectById(item.getSkuId());
-            if (sku != null) {
-                sku.setStock(sku.getStock() + item.getQuantity());
-                productSkuMapper.updateById(sku);
-            }
+            productSkuMapper.restoreStock(item.getSkuId(), item.getQuantity());
         }
         order.setStatus(OrderStatus.REFUNDED.getCode());
         orderMapper.updateById(order);
